@@ -5,8 +5,11 @@ NCU, expenditure $500.00 NCU, cash $99,500.00 NCU. This test
 reproduces that closing figure against real checkouts of the six
 cores. Cores are located from NATION_KIT_CORES_DIR, a sibling
 cores/ directory, or sibling checkouts of this repo. In CI the
-workflow checks the six cores out into cores/. The test skips,
-rather than fakes, when no checkouts exist.
+workflow checks the six cores out into cores/. When no checkouts
+exist the test FAILS, rather than skips: a silent skip once let
+this suite pass with zero end to end coverage (Dec 6, 2026 TRL
+register), and a coverage hole that reports green is worse than
+a red suite.
 """
 import os, subprocess, sys, tempfile, unittest
 
@@ -30,9 +33,14 @@ def find_cores_dir():
 
 CORES = find_cores_dir()
 
-@unittest.skipIf(CORES is None, "six core checkouts not available")
 class TestUmbrella(unittest.TestCase):
     def test_demo_run_closes_at_oracle_figure(self):
+        self.assertIsNotNone(
+            CORES,
+            "six core checkouts not available (looked in "
+            "NATION_KIT_CORES_DIR, a cores/ directory, and sibling "
+            "checkouts): the umbrella end to end test cannot run, "
+            "and that is a failure, not a skip")
         with tempfile.TemporaryDirectory() as td:
             data_root = os.path.join(td, "nation-data")
             proc = subprocess.run(

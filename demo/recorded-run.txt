@@ -1,0 +1,24 @@
+nation-kit, recorded end to end run
+One umbrella session across all six cores, December 6, 2026.
+The runner points every core CLI at one shared data root, one
+subdirectory per core, and books the safety-net enrollment
+settlement in the-ledger in the same run.
+
+$ python3 nation_kit_runner.py $CORES $DATA_ROOT
+[ok] the-ledger treasury revenue --source demo appropriation --amount 100000 --note umbrella demo seed
+[ok] the-registry patent record --title Demo capability filing --inventor Demo Inventor --description Umbrella prototype filing
+[ok] the-shield food register --id DEMO-1 --name Demo ration --category food --maker Demo Maker
+[ok] the-sword defense import-pairs --json /home/hatch/workspace/trl-queue/nation-kit-set/the-sword/demo/mafp-pairs.json --domain air
+[ok] the-commons post register --id PO-1 --locality Demo Town --type residential
+[ok] the-safety-net benefits enroll --id BEN-1 --program other --amount 500 --schedule monthly
+[ok] the-ledger treasury expense --recipient BEN-1 --amount 500 --purpose benefit payment --note settlement for safety-net enrollment BEN-1
+[ok] the-ledger treasury balance
+ledger balance after settlement: revenue:     $100,000.00 NCU
+expenditure: $500.00 NCU
+cash:        $99,500.00 NCU
+data root: /tmp/nk-run-jYY6pj/data
+
+$ python3 mafp_adapter.py the-sword/demo/mafp-pairs.json $OUT
+wrote /tmp/nk-run-jYY6pj/mafp-pairs-out.json: 6 pairs, caveat attached
+
+Recorded run complete.

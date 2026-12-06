@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nation-kit, Recorded End to End Run</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1a1a1a; background: #fafafa; }
+  h1 { font-size: 1.6rem; }
+  .panel { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+  pre { background: #111; color: #e8e8e8; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.8rem; line-height: 1.45; }
+  code { background: #eee; padding: 0 0.25rem; border-radius: 3px; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border-bottom: 1px solid #ddd; padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+  .ok { font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>nation-kit, Recorded End to End Run</h1>
+<p>This page publishes a recorded end to end run of nation-kit, the umbrella over the six Nation Kit cores, executed on December 6, 2026. The runner points every core CLI at one shared data root, one subdirectory per core, in the kit's build order, and books the safety-net enrollment settlement in the-ledger in the same run. The full transcript is reproduced at the bottom of this page and committed to the repository as <code>demo/recorded-run.txt</code>.</p>
+
+<div class="panel">
+<h2>What the run demonstrates</h2>
+<table>
+<tr><th>Stage</th><th>Result in this run</th></tr>
+<tr><td>All six cores in one run</td><td class="ok">the-ledger, the-registry, the-shield, the-sword (including the MAFP pairs import), the-commons, and the-safety-net each execute against the shared data root and report ok.</td></tr>
+<tr><td>Settlement</td><td class="ok">The safety-net enrollment of BEN-1 (500 NCU, monthly) is booked as a treasury expense in the-ledger in the same run: the ledger stays the single cash book.</td></tr>
+<tr><td>Closing figure</td><td class="ok">The run closes at the prototype oracle figure: revenue $100,000.00 NCU, expenditure $500.00 NCU, cash $99,500.00 NCU.</td></tr>
+<tr><td>MAFP adapter</td><td class="ok">The adapter validates the shipped MAFP sample and converts it for the-sword: 6 pairs, screening caveat attached.</td></tr>
+</table>
+<p>Reproduce it yourself: clone <a href="https://github.com/Frozen-In-Flames/nation-kit">this repository</a> beside checkouts of the six cores and run <code>python3 nation_kit_runner.py CORES_DIR DATA_ROOT</code>. Python standard library only.</p>
+</div>
+
+<div class="panel">
+<h2>Full transcript of the recorded run</h2>
+<pre>nation-kit, recorded end to end run
+One umbrella session across all six cores, December 6, 2026.
+The runner points every core CLI at one shared data root, one
+subdirectory per core, and books the safety-net enrollment
+settlement in the-ledger in the same run.
+
+$ python3 nation_kit_runner.py $CORES $DATA_ROOT
+[ok] the-ledger treasury revenue --source demo appropriation --amount 100000 --note umbrella demo seed
+[ok] the-registry patent record --title Demo capability filing --inventor Demo Inventor --description Umbrella prototype filing
+[ok] the-shield food register --id DEMO-1 --name Demo ration --category food --maker Demo Maker
+[ok] the-sword defense import-pairs --json /home/hatch/workspace/trl-queue/nation-kit-set/the-sword/demo/mafp-pairs.json --domain air
+[ok] the-commons post register --id PO-1 --locality Demo Town --type residential
+[ok] the-safety-net benefits enroll --id BEN-1 --program other --amount 500 --schedule monthly
+[ok] the-ledger treasury expense --recipient BEN-1 --amount 500 --purpose benefit payment --note settlement for safety-net enrollment BEN-1
+[ok] the-ledger treasury balance
+ledger balance after settlement: revenue:     $100,000.00 NCU
+expenditure: $500.00 NCU
+cash:        $99,500.00 NCU
+data root: /tmp/nk-run-jYY6pj/data
+
+$ python3 mafp_adapter.py the-sword/demo/mafp-pairs.json $OUT
+wrote /tmp/nk-run-jYY6pj/mafp-pairs-out.json: 6 pairs, caveat attached
+
+Recorded run complete.
+</pre>
+</div>
+
+</body>
+</html>

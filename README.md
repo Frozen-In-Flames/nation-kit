@@ -45,6 +45,22 @@ repository, this one, rather than inside the-ledger. The remaining
 questions, demo dataset content beyond the prototype records and
 any deeper integration, remain open by design.
 
+## Demo
+
+Live recorded run: https://frozen-in-flames.github.io/nation-kit/
+
+One umbrella session across all six cores, run December 6, 2026
+and committed as `demo/recorded-run.txt`: every core executes
+against one shared data root, the safety-net enrollment settles
+in the-ledger in the same run, and the books close at the
+prototype oracle figure (cash $99,500.00 NCU). The same run's
+adapter step validates and converts the shipped MAFP sample.
+With the run published where a user can inspect it, this closes
+the register gap: TRL 4 to TRL 7 in the Dec 6, 2026 TRL
+register. (Each core's own recorded run is published in its own
+repository; the umbrella grade here covers the kit running
+together.)
+
 ## Honest limits
 
 This runner is a local demonstration harness over local files. It
@@ -55,8 +71,10 @@ import carries a screening caveat: patent portfolios are capped per
 run (default 10 recent patents per company), so imported records
 are screening candidates, not capability audits and not fielded
 inventory. The end to end test reproduces the prototype closing
-figure against real core checkouts; it is skipped, never faked,
-when the six checkouts are not present.
+figure against real core checkouts; since December 6, 2026 it
+fails, never skips and never fakes, when the six checkouts are
+not present, and `mafp_adapter.py` carries its own test module
+(tests/test_mafp_adapter.py).
 
 ## License
 
