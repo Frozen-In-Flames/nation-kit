@@ -18,7 +18,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: "the-ledger module tests"
-        run: python -m unittest discover -s the-ledger/tests -v
+      - name: "Nation Kit module tests (all six cores)"
+        run: |
+          for d in the-ledger the-registry the-shield the-sword the-commons the-safety-net; do
+            echo "== $d"
+            python -m unittest discover -s $d/tests -v
+          done
       - name: "End to end umbrella test (oracle, cash 99500.00 NCU)"
         run: python -m unittest discover -s tests -v

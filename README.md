@@ -35,29 +35,48 @@ normalizer over Mergers and Acquisitions For Peace JSON output. It
 checks the required fields, fails loudly on drift, and attaches the
 screening caveat to the file itself.
 
-## the-ledger module
+## Modules in this repository
 
-This repository also carries the first shippable Nation Kit module,
-`the-ledger/`, added December 27, 2026: an append-only,
-hash-chained, double-entry ledger library and CLI in pure Python
-(standard library only). Each entry's postings sum to zero, each
-entry hashes the previous entry's hash into its own SHA-256 hash,
-and `verify` recomputes the chain from the raw JSONL file, so
-editing, deleting, inserting, or reordering an entry is detected
-at the first broken sequence number. The umbrella runner above is
-unchanged and does not import it. Specification, record format,
-and stated limits: `the-ledger/README.md`. The agency class map
-the module is built from is `AGENCY_CLASSES.md` in this repository
-root.
+This repository also carries the six Nation Kit modules as
+standalone packages, each pure Python (standard library only),
+each with its own library, CLI, tests, record format, and stated
+limits in its own README. The umbrella runner above is unchanged
+and does not import them. The agency class map the modules are
+built from is `AGENCY_CLASSES.md` in this repository root.
+
+| Module | Core | Named capability |
+|---|---|---|
+| `the-ledger/` | treasury | Append-only, hash-chained, double-entry ledger; postings sum to zero, `verify` recomputes the chain from the raw JSONL file |
+| `the-registry/` | records | Invention first-claim priority, disclosure registry (one record per ticker and period), census headcount and summary by locality and age band |
+| `the-shield/` | safety | Product registry with adverse events, recalls, and needs-review flags; airspace conflict detection by band and time window; environmental exceedances against recorded limits |
+| `the-sword/` | security | Capability inventory with candidates kept out of registered totals, MAFP candidate import with the screening caveat in each record, counts-only border summary, justice case transitions with a terminal closed state |
+| `the-commons/` | infrastructure | Address routes by locality with coverage readout, grid supply/demand readout with shortfall risk, spectrum overlap detection over MHz ranges by region and licensee |
+| `the-safety-net/` | welfare | Benefits payment runs that pay each due period exactly once with an on-time rate, disaster dispatch against a severity need table with unmet need, diplomacy obligations including overdue review dates |
+
+The five modules after the-ledger were added December 27, 2026.
+Each stores records one per line as JSON (JSONL) in an
+append-only, hash-chained file: each record hashes the previous
+record's hash into its own SHA-256 hash, there is no update or
+delete operation, and current state is derived by replaying the
+file. Appending and reading verify the whole chain first, so
+editing, deleting, inserting, or reordering a record is detected
+at the first broken sequence number. Each module README states
+its limits, including what is UNVERIFIED: no module consumes a
+live external feed, moves money, or operates the function it
+records.
 
 ```bash
-cd the-ledger
-python3 -m the_ledger --file ledger.jsonl add \
-  --memo "seed revenue" \
-  --posting cash:100000 --posting revenue:-100000
-python3 -m the_ledger --file ledger.jsonl verify
+cd the-registry
+python3 -m the_registry --file registry.jsonl invention record \
+  --title "Demo capability filing" --inventor "Demo Inventor" \
+  --description "Umbrella prototype filing"
+python3 -m the_registry --file registry.jsonl verify
 python3 -m unittest discover -s tests -v
 ```
+
+Module test counts at addition: the-ledger 27, the-registry 12,
+the-shield 9, the-sword 10, the-commons 11, the-safety-net 12.
+CI runs every module suite plus the umbrella end to end test.
 
 ## Decisions applied
 
