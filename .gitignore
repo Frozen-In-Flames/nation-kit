@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+cores/
+ledger.jsonl
+build/
+*.egg-info/

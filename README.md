@@ -9,8 +9,9 @@ The six cores are the-ledger (treasury), the-registry (records),
 the-shield (safety), the-sword (security), the-commons
 (infrastructure), and the-safety-net (welfare). Each core remains a
 separate repository with its own tests and its own stated limits.
-This repository adds no shared library and changes no core code. It
-invokes each core CLI as a subprocess with an absolute `--data-dir`
+The umbrella runner adds no shared library and changes no core
+code. It invokes each core CLI as a subprocess with an absolute
+`--data-dir`
 path under one data root, one subdirectory per core, and owns only
 the cross core rules: run order, settlement, and the Mergers and
 Acquisitions For Peace feed into the-sword.
@@ -33,6 +34,30 @@ The MAFP feed is prepared by `mafp_adapter.py`, a validating
 normalizer over Mergers and Acquisitions For Peace JSON output. It
 checks the required fields, fails loudly on drift, and attaches the
 screening caveat to the file itself.
+
+## the-ledger module
+
+This repository also carries the first shippable Nation Kit module,
+`the-ledger/`, added December 27, 2026: an append-only,
+hash-chained, double-entry ledger library and CLI in pure Python
+(standard library only). Each entry's postings sum to zero, each
+entry hashes the previous entry's hash into its own SHA-256 hash,
+and `verify` recomputes the chain from the raw JSONL file, so
+editing, deleting, inserting, or reordering an entry is detected
+at the first broken sequence number. The umbrella runner above is
+unchanged and does not import it. Specification, record format,
+and stated limits: `the-ledger/README.md`. The agency class map
+the module is built from is `AGENCY_CLASSES.md` in this repository
+root.
+
+```bash
+cd the-ledger
+python3 -m the_ledger --file ledger.jsonl add \
+  --memo "seed revenue" \
+  --posting cash:100000 --posting revenue:-100000
+python3 -m the_ledger --file ledger.jsonl verify
+python3 -m unittest discover -s tests -v
+```
 
 ## Decisions applied
 
