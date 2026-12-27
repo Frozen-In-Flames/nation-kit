@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "the-safety-net"
+version = "0.1.0"
+description = "Benefits payments, disaster dispatch, and diplomacy obligations log"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = []
+
+[project.scripts]
+the-safety-net = "the_safety_net.cli:main"
+
+[tool.setuptools]
+packages = ["the_safety_net"]
